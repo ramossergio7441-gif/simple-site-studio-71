@@ -1,0 +1,678 @@
+import { carImages } from "./images";
+
+export type Origem = "brasil" | "internacional";
+
+export interface Car {
+  slug: string;
+  nome: string;
+  marca: string;
+  fabricante: string;
+  origem: Origem;
+  paisOrigem: string;
+  anoLancamento: number;
+  anoInicio: number;
+  anoFim: number | null;
+  periodoNota: string;
+  descricao: string;
+  historia: string[];
+  motivoCriacao: string;
+  design: string;
+  motor: string;
+  potencia: string;
+  velocidadeMaxima: string;
+  transmissao: string;
+  versoes: string[];
+  curiosidades: string[];
+  importancia: string;
+  imagens: string[];
+}
+
+const img = (slug: string): string[] => carImages[slug] ?? [];
+
+export const cars: Car[] = [
+  {
+    slug: "volkswagen-fusca",
+    nome: "Volkswagen Fusca",
+    marca: "Volkswagen",
+    fabricante: "Volkswagen do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto alemão)",
+    anoLancamento: 1959,
+    anoInicio: 1959,
+    anoFim: 1996,
+    periodoNota: "Produzido no Brasil de 1959 a 1986 e novamente de 1993 a 1996.",
+    descricao: "O carro do povo que motorizou o Brasil e virou parte da família de milhões de brasileiros.",
+    historia: [
+      "O projeto nasceu na Alemanha nos anos 1930, desenhado por Ferdinand Porsche como o Volkswagen Tipo 1. No Brasil, as primeiras unidades foram montadas a partir de 1953 com peças importadas, e a fabricação nacional começou em 1959 na fábrica de São Bernardo do Campo (SP).",
+      "O apelido \"Fusca\" — derivado da pronúncia de \"Volkswagen\" pelos imigrantes alemães — só passou a ser usado oficialmente pela marca em 1983. Durante décadas foi o carro mais vendido do país.",
+      "A produção foi encerrada em 1986, mas o modelo voltou em 1993 por incentivo do então presidente Itamar Franco, sendo fabricado até 1996 com a série Ouro.",
+    ],
+    motivoCriacao: "Oferecer um automóvel simples, robusto e barato, capaz de transportar uma família e ser mantido com facilidade.",
+    design: "Carroceria arredondada de duas portas, faróis salientes nos para-lamas e motor traseiro, sem radiador na frente.",
+    motor: "4 cilindros boxer, traseiro, refrigerado a ar (1200, 1300, 1500 e 1600 cm³)",
+    potencia: "Varia por versão: de cerca de 36 cv (1200) a cerca de 50 cv (1600)",
+    velocidadeMaxima: "Entre cerca de 110 e 135 km/h, conforme a motorização",
+    transmissao: "Manual de 4 marchas, tração traseira",
+    versoes: ["1200", "1300", "1500 (\"Fuscão\")", "1600", "Fusca Itamar (1993–1996)", "Série Ouro"],
+    curiosidades: [
+      "O motor refrigerado a ar dispensava água no radiador, uma vantagem nas estradas de terra do interior.",
+      "No mundo, o Tipo 1 superou 21 milhões de unidades, tornando-se o carro de uma só geração mais produzido da história.",
+    ],
+    importancia: "Foi o símbolo da industrialização automotiva brasileira e o primeiro carro de muitas famílias.",
+    imagens: img("fusca"),
+  },
+  {
+    slug: "chevrolet-opala",
+    nome: "Chevrolet Opala",
+    marca: "Chevrolet",
+    fabricante: "General Motors do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil",
+    anoLancamento: 1968,
+    anoInicio: 1968,
+    anoFim: 1992,
+    periodoNota: "Apresentado no Salão do Automóvel de 1968; produzido até abril de 1992.",
+    descricao: "O primeiro automóvel de passeio da Chevrolet no Brasil, sinônimo de conforto e motor de seis cilindros.",
+    historia: [
+      "A GM do Brasil estreou na produção de carros de passeio com o Opala, cuja carroceria derivava do alemão Opel Rekord, combinada a motores de origem norte-americana da Chevrolet.",
+      "Ao longo de 24 anos ganhou versões sedã, cupê e perua (Caravan), foi carro de executivos, de táxi, de polícia e brilhou nas pistas da Stock Car, categoria que nasceu em 1979 justamente com o Opala.",
+      "Mais de um milhão de unidades foram produzidas até a chegada do sucessor Omega, em 1992.",
+    ],
+    motivoCriacao: "Dar à GM um carro de passeio grande e confortável para competir no mercado brasileiro em expansão.",
+    design: "Linhas sóbrias de inspiração europeia, capô longo e, nos cupês, coluna traseira inclinada em estilo fastback.",
+    motor: "4 cilindros 2.5 e 6 cilindros 3.8 e 4.1 (\"250\")",
+    potencia: "De cerca de 80 cv (4 cilindros) a 171 cv brutos (6 cilindros 250-S)",
+    velocidadeMaxima: "Até cerca de 190 km/h nas versões mais potentes",
+    transmissao: "Manual de 3, 4 ou 5 marchas, ou automática; tração traseira",
+    versoes: ["Especial", "De Luxo", "SS", "Comodoro", "Diplomata", "Caravan (perua)"],
+    curiosidades: [
+      "O nome mistura \"Opel\" e \"Impala\", referência às duas origens do projeto.",
+      "Foi o carro da primeira temporada da Stock Car Brasil, em 1979.",
+    ],
+    importancia: "Marcou a estreia da Chevrolet nos carros de passeio no Brasil e virou ícone de status e desempenho.",
+    imagens: img("opala"),
+  },
+  {
+    slug: "volkswagen-kombi",
+    nome: "Volkswagen Kombi",
+    marca: "Volkswagen",
+    fabricante: "Volkswagen do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto alemão)",
+    anoLancamento: 1957,
+    anoInicio: 1957,
+    anoFim: 2013,
+    periodoNota: "Fabricada no Brasil de 1957 a dezembro de 2013.",
+    descricao: "O utilitário mais longevo do país: transportou cargas, famílias, escolares e sonhos por 56 anos.",
+    historia: [
+      "Derivada do Volkswagen Tipo 2 alemão, lançado em 1950, a Kombi foi o primeiro veículo produzido pela Volkswagen em sua fábrica brasileira, em 1957.",
+      "Em 1975 o Brasil adotou a frente da segunda geração (T2), mantida com poucas mudanças até o fim. Em 2006 o motor refrigerado a ar deu lugar a um 1.4 flex refrigerado a água.",
+      "Regras de segurança que passaram a exigir airbag e freios ABS encerraram a produção em 2013, com a série de despedida Last Edition.",
+    ],
+    motivoCriacao: "Criar um veículo de carga e passageiros sobre a mecânica simples do Fusca.",
+    design: "Formato de \"pão de forma\", cabine avançada sobre o eixo dianteiro e grande espaço interno.",
+    motor: "Boxer refrigerado a ar (1.2 a 1.6) e, a partir de 2006, 1.4 Total Flex refrigerado a água",
+    potencia: "Na fase final, 1.4 flex com cerca de 78 a 80 cv",
+    velocidadeMaxima: "Cerca de 130 km/h (1.4 flex)",
+    transmissao: "Manual de 4 marchas, tração traseira",
+    versoes: ["Standard (passageiros)", "Furgão", "Pick-up", "Luxo", "Last Edition (2013)"],
+    curiosidades: [
+      "O Brasil foi o último país do mundo a fabricar a Kombi.",
+      "A Last Edition teve 1.200 unidades numeradas.",
+    ],
+    importancia: "Foi a base de incontáveis pequenos negócios e um símbolo da cultura brasileira.",
+    imagens: img("kombi"),
+  },
+  {
+    slug: "ford-maverick",
+    nome: "Ford Maverick",
+    marca: "Ford",
+    fabricante: "Ford Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto norte-americano)",
+    anoLancamento: 1973,
+    anoInicio: 1973,
+    anoFim: 1979,
+    periodoNota: "Produzido no Brasil entre 1973 e 1979.",
+    descricao: "A resposta da Ford ao Opala, famoso pela versão GT com motor V8.",
+    historia: [
+      "Baseado no Maverick norte-americano de 1970, o modelo brasileiro foi lançado em 1973 para enfrentar o sucesso do Chevrolet Opala.",
+      "Estreou com motor de seis cilindros herdado do Willys Aero e com o V8 302; em 1975 ganhou um moderno 2.3 de quatro cilindros.",
+      "A crise do petróleo dos anos 1970 prejudicou as vendas e a produção terminou em 1979.",
+    ],
+    motivoCriacao: "Ocupar o segmento de carros médios-grandes com apelo esportivo.",
+    design: "Cupê fastback de capô longo e traseira curta; versão sedã de quatro portas.",
+    motor: "4 cilindros 2.3, 6 cilindros 3.0 e V8 302 (4.9)",
+    potencia: "V8 302: cerca de 197 cv brutos",
+    velocidadeMaxima: "Cerca de 180 km/h (V8)",
+    transmissao: "Manual de 3 ou 4 marchas ou automática; tração traseira",
+    versoes: ["Super", "Super Luxo", "LDO", "GT"],
+    curiosidades: [
+      "O Maverick GT V8 é um dos clássicos nacionais mais valorizados por colecionadores.",
+    ],
+    importancia: "Um dos poucos V8 de série do Brasil e um ícone da era dos esportivos nacionais.",
+    imagens: img("maverick"),
+  },
+  {
+    slug: "fiat-147",
+    nome: "Fiat 147",
+    marca: "Fiat",
+    fabricante: "Fiat Automóveis",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto italiano)",
+    anoLancamento: 1976,
+    anoInicio: 1976,
+    anoFim: 1986,
+    periodoNota: "Produzido em Betim (MG) de 1976 a 1986.",
+    descricao: "O primeiro Fiat do Brasil e pioneiro no uso do álcool como combustível.",
+    historia: [
+      "Derivado do Fiat 127 italiano, o 147 inaugurou a fábrica de Betim, em Minas Gerais, em julho de 1976.",
+      "Em 1979 tornou-se o primeiro carro de série do mundo movido a álcool (etanol), dentro do programa Proálcool.",
+      "Compacto, com motor transversal e tração dianteira, mostrou ao mercado brasileiro uma nova forma de projetar carros pequenos.",
+    ],
+    motivoCriacao: "Entrar no mercado brasileiro com um carro compacto, econômico e moderno.",
+    design: "Hatchback de linhas retas, motor transversal dianteiro e bom aproveitamento interno.",
+    motor: "4 cilindros 1050 cm³ e 1300 cm³, transversal dianteiro",
+    potencia: "Cerca de 55 cv (1050)",
+    velocidadeMaxima: "Cerca de 135 km/h",
+    transmissao: "Manual de 4 marchas, tração dianteira",
+    versoes: ["L", "GL", "GLS", "Rallye", "Pick-up", "Panorama (perua)"],
+    curiosidades: [
+      "Em uma propaganda famosa, um 147 subiu as escadarias da Igreja da Penha, no Rio de Janeiro.",
+    ],
+    importancia: "Abriu caminho para o etanol e consolidou a Fiat no país.",
+    imagens: img("fiat-147"),
+  },
+  {
+    slug: "chevrolet-chevette",
+    nome: "Chevrolet Chevette",
+    marca: "Chevrolet",
+    fabricante: "General Motors do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto mundial GM)",
+    anoLancamento: 1973,
+    anoInicio: 1973,
+    anoFim: 1993,
+    periodoNota: "Fabricado no Brasil de 1973 a 1993.",
+    descricao: "O compacto de tração traseira que acompanhou duas décadas de brasileiros.",
+    historia: [
+      "O Brasil foi o primeiro país a fabricar o Chevette, parte do projeto mundial \"T-car\" da General Motors, em 1973.",
+      "A linha cresceu com versões hatch, a perua Marajó e a picape Chevy 500.",
+      "Ficou em produção até 1993, quando o Corsa já assumia seu lugar.",
+    ],
+    motivoCriacao: "Concorrer com o Fusca no segmento de carros pequenos.",
+    design: "Sedã compacto de duas portas, com frente em cunha e tração traseira.",
+    motor: "4 cilindros 1.4 e 1.6",
+    potencia: "Entre cerca de 60 e 80 cv, conforme versão e combustível",
+    velocidadeMaxima: "Cerca de 140 a 150 km/h",
+    transmissao: "Manual de 4 ou 5 marchas, tração traseira",
+    versoes: ["Standard", "SL", "SL/E", "GP", "Hatch", "Marajó", "Chevy 500"],
+    curiosidades: [
+      "Foi o carro mais vendido do Brasil em 1983.",
+    ],
+    importancia: "Um dos compactos mais duradouros e populares da história nacional.",
+    imagens: img("chevette"),
+  },
+  {
+    slug: "volkswagen-brasilia",
+    nome: "Volkswagen Brasília",
+    marca: "Volkswagen",
+    fabricante: "Volkswagen do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil",
+    anoLancamento: 1973,
+    anoInicio: 1973,
+    anoFim: 1982,
+    periodoNota: "Produzida de 1973 a 1982.",
+    descricao: "Projeto genuinamente brasileiro: mais espaço que o Fusca com a mesma mecânica confiável.",
+    historia: [
+      "Desenvolvida pela engenharia da Volkswagen do Brasil, sob o comando de Rudolf Leiding, a Brasília foi lançada em 1973.",
+      "Usava a plataforma e o motor boxer refrigerado a ar do Fusca, mas com carroceria de linhas retas e grande área envidraçada.",
+      "Teve cerca de um milhão de unidades produzidas e chegou a ser exportada.",
+    ],
+    motivoCriacao: "Oferecer um carro familiar mais espaçoso e moderno que o Fusca.",
+    design: "Carroceria \"duas volumes\" com porta traseira, faróis duplos e linhas retas.",
+    motor: "4 cilindros boxer 1.6, refrigerado a ar",
+    potencia: "Cerca de 60 cv (brutos)",
+    velocidadeMaxima: "Cerca de 135 km/h",
+    transmissao: "Manual de 4 marchas, tração traseira",
+    versoes: ["2 portas", "4 portas", "LS"],
+    curiosidades: [
+      "O nome homenageia a capital federal, inaugurada em 1960.",
+    ],
+    importancia: "Primeiro grande projeto de carro desenvolvido pela VW no Brasil.",
+    imagens: img("brasilia"),
+  },
+  {
+    slug: "dodge-dart",
+    nome: "Dodge Dart",
+    marca: "Dodge",
+    fabricante: "Chrysler do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto norte-americano)",
+    anoLancamento: 1969,
+    anoInicio: 1969,
+    anoFim: 1981,
+    periodoNota: "Produzido no Brasil entre 1969 e 1981.",
+    descricao: "O V8 da Chrysler que trouxe o estilo e o ronco americano às ruas brasileiras.",
+    historia: [
+      "A Chrysler do Brasil lançou o Dart em 1969, baseado no modelo norte-americano, com motor V8 318 de série.",
+      "Deu origem aos esportivos Charger LS e Charger R/T e ao luxuoso Magnum.",
+      "Com o encarecimento da gasolina e a compra da Chrysler pela Volkswagen, a produção acabou em 1981.",
+    ],
+    motivoCriacao: "Oferecer um carro grande e potente no topo do mercado.",
+    design: "Sedã e cupê de linhas retas, grade larga e proporções norte-americanas.",
+    motor: "V8 318 (5.2 litros)",
+    potencia: "Cerca de 198 cv brutos",
+    velocidadeMaxima: "Cerca de 175 km/h",
+    transmissao: "Manual de 3 ou 4 marchas ou automática; tração traseira",
+    versoes: ["Sedã", "Cupê", "Gran Sedan", "Charger LS", "Charger R/T"],
+    curiosidades: [
+      "As fotos mostram o Dart norte-americano, base do modelo nacional.",
+    ],
+    importancia: "Representa a era dos grandes V8 nacionais.",
+    imagens: img("dodge-dart"),
+  },
+  {
+    slug: "ford-corcel",
+    nome: "Ford Corcel",
+    marca: "Ford",
+    fabricante: "Ford Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil (projeto franco-brasileiro)",
+    anoLancamento: 1968,
+    anoInicio: 1968,
+    anoFim: 1986,
+    periodoNota: "Corcel de 1968 a 1977 e Corcel II de 1977 a 1986.",
+    descricao: "Nascido de um projeto Renault herdado da Willys, tornou-se um dos carros mais queridos dos anos 1970.",
+    historia: [
+      "Ao comprar a Willys-Overland do Brasil em 1967, a Ford herdou um projeto desenvolvido com a Renault, que resultou no Corcel, lançado em 1968.",
+      "Tinha tração dianteira e foi oferecido como sedã, cupê, a perua Belina e a esportiva GT.",
+      "Em 1977 surgiu o Corcel II, com nova carroceria, produzido até 1986.",
+    ],
+    motivoCriacao: "Dar à Ford um carro médio moderno e econômico para o mercado brasileiro.",
+    design: "Linhas limpas com tração dianteira; o Corcel II trouxe estilo mais retilíneo.",
+    motor: "4 cilindros 1.3, 1.4 e 1.6",
+    potencia: "Entre cerca de 68 e 90 cv, conforme versão",
+    velocidadeMaxima: "Cerca de 140 a 150 km/h",
+    transmissao: "Manual de 4 ou 5 marchas, tração dianteira",
+    versoes: ["Sedã", "Cupê", "GT", "Belina", "Corcel II", "Del Rey (derivado)"],
+    curiosidades: [
+      "A perua Belina virou referência em carros familiares nos anos 1970.",
+    ],
+    importancia: "Um dos maiores sucessos de vendas da Ford no Brasil.",
+    imagens: img("corcel"),
+  },
+  {
+    slug: "chevrolet-caravan",
+    nome: "Chevrolet Caravan",
+    marca: "Chevrolet",
+    fabricante: "General Motors do Brasil",
+    origem: "brasil",
+    paisOrigem: "Brasil",
+    anoLancamento: 1975,
+    anoInicio: 1975,
+    anoFim: 1992,
+    periodoNota: "Produzida de 1975 a 1992.",
+    descricao: "A perua do Opala: espaço para a família com o mesmo motor de seis cilindros.",
+    historia: [
+      "Lançada em 1975, a Caravan era a versão perua de duas portas do Opala.",
+      "Recebeu as mesmas reestilizações do sedã e versões de luxo como a Comodoro e a Diplomata.",
+      "Saiu de linha em 1992, junto com o Opala, sendo substituída pela Omega Suprema.",
+    ],
+    motivoCriacao: "Oferecer uma perua grande e robusta, de uso familiar e profissional.",
+    design: "Perua de duas portas laterais e grande porta traseira, sobre a base do Opala.",
+    motor: "4 cilindros 2.5 e 6 cilindros 4.1",
+    potencia: "Mesmas opções do Opala, conforme ano e versão",
+    velocidadeMaxima: "Até cerca de 180 km/h (6 cilindros)",
+    transmissao: "Manual de 4 ou 5 marchas ou automática; tração traseira",
+    versoes: ["Standard", "SS", "Comodoro", "Diplomata"],
+    curiosidades: [
+      "Nunca teve versão de quatro portas de fábrica.",
+    ],
+    importancia: "Uma das peruas mais desejadas entre colecionadores brasileiros.",
+    imagens: img("caravan"),
+  },
+  {
+    slug: "ford-mustang",
+    nome: "Ford Mustang",
+    marca: "Ford",
+    fabricante: "Ford Motor Company",
+    origem: "internacional",
+    paisOrigem: "Estados Unidos",
+    anoLancamento: 1964,
+    anoInicio: 1964,
+    anoFim: 1973,
+    periodoNota: "Primeira geração: abril de 1964 a 1973 (ano-modelo inicial chamado de \"1964½\" ou 1965). O nome segue em produção.",
+    descricao: "O carro que criou a categoria \"pony car\" e virou símbolo da cultura americana.",
+    historia: [
+      "Lançado em 17 de abril de 1964 na Feira Mundial de Nova York, o Mustang foi um projeto liderado por Lee Iacocca.",
+      "Unia visual esportivo, preço acessível e muitas opções de personalização, vendendo mais de 400 mil unidades no primeiro ano.",
+      "A primeira geração cresceu em tamanho e potência até 1973, com versões lendárias como o Shelby GT350, o GT500 e o Mach 1.",
+    ],
+    motivoCriacao: "Atrair jovens compradores com um esportivo compacto e barato.",
+    design: "Capô longo, traseira curta, grade com o cavalo galopando e lanternas verticais triplas.",
+    motor: "De 6 cilindros em linha a V8 (289, 390 e 428 pol³, entre outros)",
+    potencia: "Varia muito por versão: de cerca de 100 hp (6 cil.) a mais de 330 hp (V8 de alto desempenho)",
+    velocidadeMaxima: "Depende da versão; V8 de alto desempenho passavam de 200 km/h",
+    transmissao: "Manual de 3 ou 4 marchas ou automática; tração traseira",
+    versoes: ["Hardtop", "Conversível", "Fastback", "GT", "Shelby GT350", "Shelby GT500", "Mach 1"],
+    curiosidades: [
+      "O Mustang 1968 do filme \"Bullitt\" (Steve McQueen) é um dos carros de cinema mais famosos.",
+    ],
+    importancia: "Criou um novo segmento de mercado e é produzido até hoje.",
+    imagens: img("mustang"),
+  },
+  {
+    slug: "chevrolet-camaro",
+    nome: "Chevrolet Camaro",
+    marca: "Chevrolet",
+    fabricante: "General Motors",
+    origem: "internacional",
+    paisOrigem: "Estados Unidos",
+    anoLancamento: 1966,
+    anoInicio: 1966,
+    anoFim: 1969,
+    periodoNota: "Primeira geração: lançada em setembro de 1966 como ano-modelo 1967, fabricada até 1969.",
+    descricao: "O rival direto do Mustang, ícone dos muscle cars do fim dos anos 1960.",
+    historia: [
+      "A Chevrolet apresentou o Camaro em 1966 como resposta ao enorme sucesso do Ford Mustang.",
+      "Oferecido com motores de seis cilindros a V8 big-block, ganhou fama nas pistas com a versão Z/28, criada para o campeonato Trans-Am.",
+      "O Camaro 1969 é considerado por muitos o mais bonito da geração.",
+    ],
+    motivoCriacao: "Competir com o Mustang no segmento de pony cars.",
+    design: "Proporções baixas e largas, faróis escondidos no pacote RS e capô longo.",
+    motor: "6 cilindros em linha e V8 (302, 327, 350 e 396 pol³)",
+    potencia: "De cerca de 140 hp a 375 hp (V8 396), conforme versão",
+    velocidadeMaxima: "Varia por versão; as mais potentes passavam de 200 km/h",
+    transmissao: "Manual de 3 ou 4 marchas ou automática; tração traseira",
+    versoes: ["Sport Coupe", "Conversível", "RS", "SS", "Z/28"],
+    curiosidades: [
+      "Foi pace car das 500 Milhas de Indianápolis em 1967 e 1969.",
+    ],
+    importancia: "Um dos muscle cars mais emblemáticos da história.",
+    imagens: img("camaro"),
+  },
+  {
+    slug: "chevrolet-impala",
+    nome: "Chevrolet Impala",
+    marca: "Chevrolet",
+    fabricante: "General Motors",
+    origem: "internacional",
+    paisOrigem: "Estados Unidos",
+    anoLancamento: 1958,
+    anoInicio: 1958,
+    anoFim: 1985,
+    periodoNota: "Primeira fase de 1958 a 1985; o nome voltou em 1994–1996 e de 2000 a 2020.",
+    descricao: "O grande Chevrolet que dominou as ruas americanas nos anos 1960.",
+    historia: [
+      "Introduzido em 1958 como versão topo de linha do Bel Air, o Impala virou uma série própria em 1959.",
+      "Nos anos 1960 tornou-se um dos carros mais vendidos dos Estados Unidos, com versões Super Sport e motores V8 de alta potência.",
+      "Os modelos de 1959 a 1964 viraram ícones da cultura lowrider.",
+    ],
+    motivoCriacao: "Oferecer um carro de luxo e estilo a preço Chevrolet.",
+    design: "Carroceria longa e baixa, lanternas traseiras triplas e muito cromo.",
+    motor: "6 cilindros em linha e V8 (283, 327 e 409 pol³, entre outros)",
+    potencia: "Até 425 hp no V8 409 de 1963",
+    velocidadeMaxima: "Varia por versão",
+    transmissao: "Manual ou automática Powerglide; tração traseira",
+    versoes: ["Sport Coupe", "Sport Sedan", "Conversível", "Super Sport (SS)"],
+    curiosidades: [
+      "O Impala 1965 vendeu mais de 1 milhão de unidades em um ano nos EUA.",
+    ],
+    importancia: "Símbolo do auge dos grandes carros americanos.",
+    imagens: img("impala"),
+  },
+  {
+    slug: "chevrolet-bel-air",
+    nome: "Chevrolet Bel Air",
+    marca: "Chevrolet",
+    fabricante: "General Motors",
+    origem: "internacional",
+    paisOrigem: "Estados Unidos",
+    anoLancamento: 1950,
+    anoInicio: 1950,
+    anoFim: 1975,
+    periodoNota: "Produzido nos EUA de 1950 a 1975; os mais famosos são os \"Tri-Five\" de 1955 a 1957.",
+    descricao: "O Chevrolet 1957 é talvez o carro mais reconhecível da era de ouro americana.",
+    historia: [
+      "O nome surgiu em 1950 para um cupê hardtop e se tornou a linha topo da Chevrolet.",
+      "Em 1955 estreou o motor V8 small-block de 265 pol³, que transformou a marca.",
+      "O Bel Air 1957, com seus rabos de peixe, virou símbolo dos anos 1950 e do rock'n'roll.",
+    ],
+    motivoCriacao: "Dar à Chevrolet um carro de estilo e luxo para a nova classe média americana.",
+    design: "Muito cromo, grade larga, rabo de peixe e pintura em dois tons.",
+    motor: "6 cilindros em linha e V8 small-block (265 e 283 pol³ nos Tri-Five)",
+    potencia: "Em 1957, o V8 283 com injeção chegava a 283 hp",
+    velocidadeMaxima: "Varia por versão",
+    transmissao: "Manual de 3 marchas ou automática Powerglide; tração traseira",
+    versoes: ["Sport Coupe", "Sedã", "Conversível", "Nomad (perua)"],
+    curiosidades: [
+      "O V8 283 com injeção de 1957 alcançava \"1 hp por polegada cúbica\", marco da época.",
+    ],
+    importancia: "Ícone visual dos anos 1950 e um dos carros mais restaurados do mundo.",
+    imagens: img("bel-air"),
+  },
+  {
+    slug: "dodge-charger",
+    nome: "Dodge Charger",
+    marca: "Dodge",
+    fabricante: "Chrysler Corporation",
+    origem: "internacional",
+    paisOrigem: "Estados Unidos",
+    anoLancamento: 1966,
+    anoInicio: 1966,
+    anoFim: 1978,
+    periodoNota: "Primeira fase do nome de 1966 a 1978; a segunda geração (1968–1970) é a mais célebre.",
+    descricao: "Muscle car de presença marcante, eternizado nas pistas da NASCAR e no cinema.",
+    historia: [
+      "O Charger foi lançado em 1966 como um fastback de luxo esportivo.",
+      "A segunda geração, de 1968, trouxe o visual \"garrafa de Coca-Cola\" e o lendário motor 426 Hemi.",
+      "Em 1969 surgiu o Charger Daytona, com bico aerodinâmico e enorme aerofólio, criado para a NASCAR.",
+    ],
+    motivoCriacao: "Entrar no crescente mercado de esportivos de alto desempenho.",
+    design: "Grade com faróis escondidos, laterais em \"garrafa\" e traseira larga.",
+    motor: "V8 de 318 a 440 pol³ e o 426 Hemi",
+    potencia: "426 Hemi: 425 hp (brutos)",
+    velocidadeMaxima: "O Daytona de competição superou 200 mph (322 km/h) em 1970",
+    transmissao: "Manual de 4 marchas ou automática TorqueFlite; tração traseira",
+    versoes: ["Base", "R/T", "500", "Daytona", "SE"],
+    curiosidades: [
+      "Em 1970, um Charger Daytona pilotado por Buddy Baker foi o primeiro carro a passar de 200 mph em uma pista da NASCAR.",
+    ],
+    importancia: "Um dos muscle cars mais desejados e reconhecíveis.",
+    imagens: img("charger"),
+  },
+  {
+    slug: "porsche-911-classico",
+    nome: "Porsche 911 clássico",
+    marca: "Porsche",
+    fabricante: "Porsche",
+    origem: "internacional",
+    paisOrigem: "Alemanha",
+    anoLancamento: 1963,
+    anoInicio: 1964,
+    anoFim: 1989,
+    periodoNota: "Apresentado em 1963 (como 901); produção da geração clássica de 1964 a 1989.",
+    descricao: "O esportivo de motor traseiro que se tornou referência por mais de seis décadas.",
+    historia: [
+      "Apresentado no Salão de Frankfurt de 1963 com o nome 901, o modelo foi rebatizado como 911 por causa de uma disputa de nome com a Peugeot.",
+      "O motor boxer de seis cilindros refrigerado a ar, montado atrás do eixo traseiro, se tornou a assinatura do carro.",
+      "Versões como o Carrera RS 2.7 de 1973 e o 930 Turbo de 1975 fizeram história.",
+    ],
+    motivoCriacao: "Suceder o Porsche 356 com um carro maior, mais potente e confortável.",
+    design: "Silhueta fastback, faróis redondos e linhas desenhadas por Ferdinand Alexander \"Butzi\" Porsche.",
+    motor: "6 cilindros boxer refrigerado a ar, de 2.0 a 3.3 litros",
+    potencia: "De 130 cv (911 de 1964) a 300 cv (930 Turbo 3.3)",
+    velocidadeMaxima: "De cerca de 210 km/h a mais de 250 km/h (Turbo)",
+    transmissao: "Manual de 4 ou 5 marchas (e a semiautomática Sportomatic); tração traseira",
+    versoes: ["911 T", "911 E", "911 S", "Carrera RS 2.7", "Targa", "930 Turbo", "Carrera 3.2"],
+    curiosidades: [
+      "Os primeiros 911 foram vendidos como \"901\" por poucas semanas antes da troca de nome.",
+    ],
+    importancia: "Um dos esportivos mais longevos e vitoriosos do mundo.",
+    imagens: img("porsche-911"),
+  },
+  {
+    slug: "jaguar-e-type",
+    nome: "Jaguar E-Type",
+    marca: "Jaguar",
+    fabricante: "Jaguar Cars",
+    origem: "internacional",
+    paisOrigem: "Reino Unido",
+    anoLancamento: 1961,
+    anoInicio: 1961,
+    anoFim: 1975,
+    periodoNota: "Apresentado em março de 1961 em Genebra; produzido até 1975 (Séries 1, 2 e 3).",
+    descricao: "Considerado por muitos o carro mais bonito já fabricado.",
+    historia: [
+      "O E-Type foi revelado no Salão de Genebra de 1961 e impressionou pelo desempenho e pelo preço inferior ao de rivais italianos.",
+      "Herdeiro da tecnologia dos carros de corrida D-Type, usava suspensão traseira independente e freios a disco nas quatro rodas.",
+      "A Série 3, de 1971, trouxe um motor V12 de 5.3 litros.",
+    ],
+    motivoCriacao: "Levar a experiência das pistas de Le Mans para um esportivo de rua.",
+    design: "Capô longuíssimo e curvo, desenhado pelo aerodinamicista Malcolm Sayer.",
+    motor: "6 cilindros em linha XK 3.8 e 4.2; V12 5.3 (Série 3)",
+    potencia: "3.8: 265 hp (brutos, declarados pela fábrica)",
+    velocidadeMaxima: "A fábrica anunciava 150 mph (cerca de 240 km/h) para o 3.8",
+    transmissao: "Manual de 4 marchas (automática disponível depois); tração traseira",
+    versoes: ["Roadster", "Fixed Head Coupé", "2+2", "Série 1", "Série 2", "Série 3 V12"],
+    curiosidades: [
+      "Uma frase atribuída a Enzo Ferrari o chama de \"o carro mais bonito já feito\".",
+      "Um exemplar faz parte do acervo permanente do MoMA, em Nova York.",
+    ],
+    importancia: "Ícone do design britânico dos anos 1960.",
+    imagens: img("e-type"),
+  },
+  {
+    slug: "mercedes-benz-300-sl",
+    nome: "Mercedes-Benz 300 SL",
+    marca: "Mercedes-Benz",
+    fabricante: "Daimler-Benz",
+    origem: "internacional",
+    paisOrigem: "Alemanha",
+    anoLancamento: 1954,
+    anoInicio: 1954,
+    anoFim: 1963,
+    periodoNota: "Cupê \"Asa de Gaivota\" de 1954 a 1957; Roadster de 1957 a 1963.",
+    descricao: "O famoso \"Asa de Gaivota\", com portas que se abrem para cima.",
+    historia: [
+      "Derivado do carro de corrida W194 de 1952, o 300 SL de rua foi apresentado em Nova York em 1954, por iniciativa do importador Max Hoffman.",
+      "Foi o primeiro carro de produção com injeção direta de gasolina.",
+      "O chassi tubular alto obrigou o uso das portas \"asa de gaivota\".",
+    ],
+    motivoCriacao: "Vender uma versão de rua do vitorioso carro de corrida da Mercedes.",
+    design: "Cupê baixo com portas que se abrem para cima e saídas de ar sobre as rodas.",
+    motor: "6 cilindros em linha 3.0 com injeção direta",
+    potencia: "Cerca de 215 hp (brutos)",
+    velocidadeMaxima: "Cerca de 235 a 260 km/h, conforme a relação do diferencial",
+    transmissao: "Manual de 4 marchas, tração traseira",
+    versoes: ["Cupê Gullwing (W198 I)", "Roadster (W198 II)"],
+    curiosidades: [
+      "Foram fabricados cerca de 1.400 cupês Asa de Gaivota.",
+    ],
+    importancia: "Um dos supercarros pioneiros e símbolo da engenharia alemã.",
+    imagens: img("300sl"),
+  },
+  {
+    slug: "ferrari-250-gto",
+    nome: "Ferrari 250 GTO",
+    marca: "Ferrari",
+    fabricante: "Ferrari",
+    origem: "internacional",
+    paisOrigem: "Itália",
+    anoLancamento: 1962,
+    anoInicio: 1962,
+    anoFim: 1964,
+    periodoNota: "Fabricada de 1962 a 1964, com apenas 36 unidades.",
+    descricao: "Uma das Ferrari mais raras e valiosas da história.",
+    historia: [
+      "Criada para o Campeonato Mundial de Carros Esporte da classe GT, a 250 GTO estreou em 1962.",
+      "GTO significa \"Gran Turismo Omologato\", referência à homologação para corridas.",
+      "Venceu o campeonato de GT em 1962, 1963 e 1964.",
+    ],
+    motivoCriacao: "Competir na categoria GT contra rivais como o Jaguar E-Type e o AC Cobra.",
+    design: "Carroceria de alumínio aerodinâmica, com frente baixa e três entradas de ar no bico.",
+    motor: "V12 Colombo 3.0 litros",
+    potencia: "Cerca de 300 cv",
+    velocidadeMaxima: "Cerca de 280 km/h",
+    transmissao: "Manual de 5 marchas, tração traseira",
+    versoes: ["Série I (1962–1963)", "Série II (1964)"],
+    curiosidades: [
+      "Em 2018 uma 250 GTO foi leiloada por US$ 48,4 milhões, recorde em leilão na época.",
+    ],
+    importancia: "Considerada o auge dos carros de corrida de rua dos anos 1960.",
+    imagens: img("250gto"),
+  },
+  {
+    slug: "volkswagen-beetle",
+    nome: "Volkswagen Beetle",
+    marca: "Volkswagen",
+    fabricante: "Volkswagen",
+    origem: "internacional",
+    paisOrigem: "Alemanha",
+    anoLancamento: 1938,
+    anoInicio: 1938,
+    anoFim: 2003,
+    periodoNota: "Produção do Tipo 1 de 1938 a 30 de julho de 2003 (a última unidade saiu de Puebla, México).",
+    descricao: "O Tipo 1 original, fabricado em diversos países por 65 anos.",
+    historia: [
+      "Projetado por Ferdinand Porsche, o Tipo 1 começou a ser produzido em 1938, mas a fabricação civil em grande escala só deslanchou após a Segunda Guerra.",
+      "Nos anos 1950 e 1960 conquistou os Estados Unidos com campanhas publicitárias marcantes como \"Think Small\".",
+      "Foi fabricado em países como Alemanha, Brasil e México; a última unidade foi produzida em Puebla em 2003.",
+    ],
+    motivoCriacao: "Criar um carro acessível para a população alemã.",
+    design: "Formato de besouro, motor traseiro e carroceria sobre chassi-plataforma.",
+    motor: "4 cilindros boxer refrigerado a ar, de 1.0 a 1.6 litros",
+    potencia: "De cerca de 24 cv (primeiros modelos) a cerca de 50 cv",
+    velocidadeMaxima: "De cerca de 100 a 135 km/h",
+    transmissao: "Manual de 4 marchas, tração traseira",
+    versoes: ["Standard", "Export", "Conversível (Karmann)", "1302", "1303"],
+    curiosidades: [
+      "Foram produzidas 21.529.464 unidades do Tipo 1.",
+    ],
+    importancia: "Um dos carros mais influentes do século XX.",
+    imagens: img("beetle"),
+  },
+];
+
+export const getCar = (slug: string): Car | undefined => cars.find((c) => c.slug === slug);
+
+export const decadeOf = (year: number): number => Math.floor(year / 10) * 10;
+
+export const marcas = Array.from(new Set(cars.map((c) => c.marca))).sort();
+export const paises = Array.from(new Set(cars.map((c) => c.paisOrigem.split(" (")[0] ?? c.paisOrigem))).sort();
+export const decadas = Array.from(new Set(cars.map((c) => decadeOf(c.anoLancamento)))).sort();
+
+export interface CarFilters {
+  q?: string;
+  marca?: string;
+  pais?: string;
+  decada?: number;
+  origem?: string;
+  ano?: number;
+}
+
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+export function filterCars(list: Car[], f: CarFilters): Car[] {
+  const q = f.q ? norm(f.q.trim()) : "";
+  return list.filter((c) => {
+    if (q) {
+      const hay = norm([c.nome, c.marca, c.fabricante, c.paisOrigem, String(c.anoLancamento)].join(" "));
+      if (!q.split(/\s+/).every((t) => hay.includes(t))) return false;
+    }
+    if (f.marca && c.marca !== f.marca) return false;
+    if (f.pais && !c.paisOrigem.startsWith(f.pais)) return false;
+    if (f.origem && c.origem !== f.origem) return false;
+    if (f.decada !== undefined) {
+      const end = c.anoFim ?? new Date().getFullYear();
+      if (!(c.anoInicio < f.decada + 10 && end >= f.decada)) return false;
+    }
+    if (f.ano !== undefined) {
+      const end = c.anoFim ?? 9999;
+      if (f.ano < c.anoInicio || f.ano > end) return false;
+    }
+    return true;
+  });
+}
